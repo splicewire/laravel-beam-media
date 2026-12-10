@@ -25,7 +25,9 @@ unchanged). `content_url` **is** Spatie's `original_url` (the vestigial `content
   every media row, not the fragment's). `false` is the only setting under which the relative index scopes
   through `$fragment->media()`. Media has no facet filters, so nothing is lost.
 - **`download`** (`Ops\DownloadMedia`, `kind: Read`) is the FIRST real `#[ParticleOp]` consumer — streams
-  Spatie's `StreamedResponse` through untouched. **`ingest`** (`Ops\IngestMedia`, `kind: Write`) is the
+  Spatie's `StreamedResponse` through untouched. It declares `ability: 'view'` on the resolved row, so it
+  asks the decision `show` asks: `media.view` for the principal, and under a scoped token that name or the
+  row's per-record name (credential-scope 17). **`ingest`** (`Ops\IngestMedia`, `kind: Write`) is the
   upload side-effect op; its input DTO is ticket 12's upload InputData (a placeholder no-op today).
 
 ### Mounting (host-owned — the Fragment coupling stays in the host)

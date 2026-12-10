@@ -138,6 +138,10 @@ class MediaParticleTest extends TestCase
         $this->assertSame('media', $op->resource);
         $this->assertSame('download', $op->name);
         $this->assertSame(OperationKind::Read, $op->kind);
+        // credential-scope 17: the download asks the row's read decision, the one `show` asks. Neither
+        // `false` (ungated) nor `null` reaches `AbilityResolver`, so neither asks a token for a name.
+        $this->assertSame('view', $op->ability);
+        $this->assertNull($op->abilityModel);
         $this->assertSame(Media::class, $this->subjectModelFor(DownloadMedia::class, 'download'));
         $this->assertTrue(method_exists(DownloadMedia::class, 'handle'));
     }
