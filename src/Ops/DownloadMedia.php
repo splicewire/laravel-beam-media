@@ -29,27 +29,22 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
     resource: 'media',
     name: 'download',
     kind: OperationKind::Read,
-    // ⚠️ `ability: false` — DELIBERATELY ungated, and the declaration now says so rather than leaving
-    // `null`'s residue (particle-write-surface ticket 02 tail, settled 2026-08-31). The reason, because
-    // "it is a Read" is NOT the reason:
+    // `ability: 'view'` on the resolved row: the download asks the decision `show` asks for the same row
+    // (credential-scope 17). Streaming a row's bytes reads that row, so it takes that row's read decision.
+    // There is no separate download name.
     //
-    //   - `OperationKind::Read` claims "the query scope is the gate". **Measured false at the flagship**:
-    //     the `media` resource declares `scope: null` (probed off the booted registry), and
-    //     `ResourceRecordLookup::within()` applies only `scope`. So the subject resolve is a bare
-    //     `findOrFail` and nothing row-gates this op. That much is a defect in the JUSTIFICATION, not in
-    //     this endpoint;
-    //   - what settles it is proportion. `handle` returns `$media->toResponse($request)` and nothing
-    //     else — no mutation, no dispatch, no external call, no spend. And on the same mount, under the
-    //     identical middleware stack (tenancy + `auth:sanctum` + `ResolveTenantUser`, no permission
-    //     middleware anywhere — route table, 2026-08-31), the same actor may already `media.show`,
-    //     `media.update` and `media.destroy` the very row whose bytes this streams. A gate on the
-    //     download that the DELETE does not carry is theatre; it would refuse the weakest verb on the
-    //     resource while the strongest stays open.
+    // It was `ability: false` (particle-write-surface 02, 2026-08-31), because `show`, `update` and
+    // `destroy` on the same mount were also open then, and a gate on the weakest verb alone was theatre.
+    // api-surface-coherence 147 bound Media's cascade policy (`BeamMediaServiceProvider`), which closed
+    // those three verbs, so download was left as the one open verb on the resource. Under a scoped token
+    // it asked no name: credential-scope 14 measured a 200 for a token carrying nothing.
     //
-    // ⚠️ So the real question this op raises is the resource's missing `scope:`, which is where a
-    // row-level gate for the whole of `media` belongs — recorded in particle-write-surface 02, and
-    // deliberately not answered by a per-op ability here.
-    ability: false,
+    // Through `AbilityResolver` this one string is both halves of fleet ADR 0006's rule. The principal
+    // half is the cascade policy (`media.view`, or the host's Root bypass). Under a scoped token the token
+    // half requires the token to carry `media.view` or the row's own per-record name; otherwise the
+    // refusal is `credential_scope_name_not_carried`. `abilityModel` stays `null`, so the decision is asked
+    // of this row, never subject-free.
+    ability: 'view',
     // `input: false` — this operation accepts NO caller payload, declared rather than implied
     // (api-surface-coherence 68). Measured, not assumed: `handle()` never touches `$request`.
     // Enforced by `ParticleOperationController::rejectInput()`, so a request that carries one is
