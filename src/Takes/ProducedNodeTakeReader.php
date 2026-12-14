@@ -49,7 +49,7 @@ final class ProducedNodeTakeReader implements NodeTakeReader
                 resultUrl: $this->resultUrl === null ? null : ($this->resultUrl)($job),
                 seconds: $job->seconds,
                 completedAt: $job->completed_at?->toISOString(),
-                fingerprint: null,
+                fingerprint: $job->steeringFingerprint(),
             ))->all();
 
         return new NodeTakeCollectionData($takes);

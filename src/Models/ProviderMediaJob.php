@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Carbon;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
+use Splicewire\Beam\Media\Concerns\SealsSteeringFingerprint;
 use Splicewire\Beam\Media\Contracts\MediaIngestor;
 use Splicewire\Beam\Models\HasStatuses;
 
@@ -67,6 +68,7 @@ class ProviderMediaJob extends Model implements HasMedia
     use HasStatuses;
     use HasUuids;
     use InteractsWithMedia;
+    use SealsSteeringFingerprint;
 
     protected $table = 'provider_media_jobs';
 
