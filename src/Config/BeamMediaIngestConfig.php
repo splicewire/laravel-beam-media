@@ -15,6 +15,5 @@ class BeamMediaIngestConfig extends Data
     public function __construct(
         #[Title('Rate limits for adding media'), Description('How often new media may be added.'), ConfigKey]
         public BeamMediaIngestThrottleConfig $throttle,
-    ) {
-    }
+    ) {}
 }

@@ -17,6 +17,5 @@ class BeamMediaIngestThrottleConfig extends Data
         public int $per_actor,
         #[Title('Per-tenant limit'), Description('The most requests to add media one tenant may make per minute, counted across all of its users.'), ConfigKey]
         public int $per_tenant,
-    ) {
-    }
+    ) {}
 }

@@ -2,8 +2,8 @@
 
 namespace Splicewire\Beam\Media\Models;
 
-use Spatie\MediaLibrary\MediaCollections\Models\Concerns\HasUuid;
 use Rushing\PermissionCascade\Attributes\UseCascadePolicy;
+use Spatie\MediaLibrary\MediaCollections\Models\Concerns\HasUuid;
 use Spatie\MediaLibrary\MediaCollections\Models\Media as BaseMedia;
 use Splicewire\Beam\Facades\Beam;
 

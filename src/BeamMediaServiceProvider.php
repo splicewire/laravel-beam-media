@@ -12,6 +12,7 @@ use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 use Spatie\MediaLibrary\MediaCollections\Models\Media as SpatieBaseMedia;
 use Splicewire\Beam\Config\ConfigSectionRegistry;
+use Splicewire\Beam\Doctor\BeamDoctorManifest;
 use Splicewire\Beam\Install\BeamInstallManifest;
 use Splicewire\Beam\Media\Authorization\MediaIngestGate;
 use Splicewire\Beam\Media\Config\BeamMediaSection;
@@ -129,8 +130,8 @@ class BeamMediaServiceProvider extends PackageServiceProvider
 
         // ...and the migrations audit into the doctor manifest (B2-2): package present but
         // migration never run is exactly the half-installed state the fleet doctor exists to catch.
-        if ($this->app->bound(\Splicewire\Beam\Doctor\BeamDoctorManifest::class)) {
-            $this->app->make(\Splicewire\Beam\Doctor\BeamDoctorManifest::class)->stubMigrations(
+        if ($this->app->bound(BeamDoctorManifest::class)) {
+            $this->app->make(BeamDoctorManifest::class)->stubMigrations(
                 'splicewire/laravel-beam-media',
                 self::class,
             );

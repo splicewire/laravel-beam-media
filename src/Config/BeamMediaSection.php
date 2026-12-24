@@ -26,6 +26,5 @@ class BeamMediaSection extends ConfigSection
         public string $job_model,
         #[Title('Adding media'), Description('Limits on how often new media may be added.'), ConfigKey]
         public BeamMediaIngestConfig $ingest,
-    ) {
-    }
+    ) {}
 }
